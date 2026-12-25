@@ -20,10 +20,11 @@ jobs:
       - name: Setup Theos (Official Linux Toolchain + iOS SDK)
         run: |
           sudo apt-get update
-          sudo apt-get install -y bash curl git build-essential fakeroot perl xz-utils libtinfo6 ldid
+          sudo apt-get install -y bash curl git build-essential fakeroot perl xz-utils libtinfo6
           export THEOS="$HOME/theos"
           echo "THEOS=$THEOS" >> "$GITHUB_ENV"
           bash -c "$(curl -fsSL https://raw.githubusercontent.com/theos/theos/master/bin/install-theos)"
+          echo "$THEOS/toolchain/linux/iphone/bin" >> "$GITHUB_PATH"
 
       - name: Build Rootless Package (.deb)
         run: |
