@@ -12,18 +12,21 @@ permissions:
 jobs:
   build-ios:
     name: Build iOS Rootless .deb
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Theos (Official Linux Toolchain + iOS SDK)
+      - name: Setup Theos (Linux Toolchain + iOS SDK)
         run: |
           sudo apt-get update
-          sudo apt-get install -y bash curl git build-essential fakeroot perl xz-utils libtinfo6
+          sudo apt-get install -y bash curl git build-essential fakeroot perl xz-utils libtinfo6 libxml2
           export THEOS="$HOME/theos"
           echo "THEOS=$THEOS" >> "$GITHUB_ENV"
-          bash -c "$(curl -fsSL https://raw.githubusercontent.com/theos/theos/master/bin/install-theos)"
+          git clone --recursive --depth 1 https://github.com/theos/theos.git "$THEOS"
+          mkdir -p "$THEOS/toolchain" "$THEOS/sdks"
+          curl -fsSL https://github.com/L1ghtmann/llvm-project/releases/latest/download/iOSToolchain-x86_64.tar.xz | tar -xJf - -C "$THEOS/toolchain/"
+          "$THEOS/bin/install-sdk" latest
           echo "$THEOS/toolchain/linux/iphone/bin" >> "$GITHUB_PATH"
 
       - name: Build Rootless Package (.deb)
