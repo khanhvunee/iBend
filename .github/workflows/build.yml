@@ -12,24 +12,19 @@ permissions:
 jobs:
   build-ios:
     name: Build iOS Rootless .deb
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install ldid & dpkg
-        run: |
-          brew update
-          brew install ldid dpkg
-
-      - name: Setup Theos
-        run: |
-          git clone --recursive --depth 1 https://github.com/theos/theos.git "$HOME/theos"
-          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+      - name: Setup Theos (Linux + iOS SDK)
+        uses: beerpiss/theos-action@v1
+        with:
+          cache: true
 
       - name: Build Rootless Package (.deb)
         run: |
-          make package FINALPACKAGE=1
+          make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
           ls -la packages/
 
       - name: Upload .deb Artifact
