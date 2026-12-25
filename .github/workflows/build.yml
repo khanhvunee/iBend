@@ -20,7 +20,7 @@ jobs:
       - name: Setup Theos (Linux Toolchain + iOS SDK)
         run: |
           sudo apt-get update
-          sudo apt-get install -y bash curl git build-essential fakeroot perl xz-utils libtinfo6 libxml2
+          sudo apt-get install -y bash curl git build-essential fakeroot perl xz-utils libtinfo6 libxml2 libplist-2.0-4 libplist-utils
           export THEOS="$HOME/theos"
           echo "THEOS=$THEOS" >> "$GITHUB_ENV"
           git clone --recursive --depth 1 https://github.com/theos/theos.git "$THEOS"
