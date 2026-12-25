@@ -1,0 +1,9 @@
+Package: com.khanhvu.ibend
+Name: iBend
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Low-latency USB 2-way MIDI Pitch Bend controller for jailbroken iPhone (Rootless)
+Maintainer: Khanh Vu
+Author: Khanh Vu
+Section: Utilities
+Depends: firmware (>= 15.0)
